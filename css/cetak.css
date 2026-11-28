@@ -1,0 +1,17 @@
+/* Hanya laporan yang ikut tercetak */
+#cetak{display:none}
+@page{size:A4;margin:14mm}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  main,dialog,#toast{display:none!important}
+  #cetak{display:block}
+  #cetak h1{margin:0;font-size:18pt;text-transform:uppercase}
+  #cetak h2{margin:16px 0 6px;font-size:12pt;text-transform:uppercase;break-after:avoid}
+  #cetak table{width:100%;border-collapse:collapse;font-size:10pt}
+  #cetak thead{display:table-header-group}
+  #cetak tr{break-inside:avoid}
+  #cetak th,#cetak td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  #cetak th{background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cetak .angka{text-align:right;white-space:nowrap;overflow-wrap:normal}
+  #cetak .jumlah td{font-weight:700}
+}

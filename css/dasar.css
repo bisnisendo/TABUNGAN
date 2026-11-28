@@ -1,0 +1,8 @@
+/* Warna dan gaya dasar */
+:root{--bg:#f7f3fb;--card:#fff;--text:#261b30;--muted:#6f6279;--line:#e8def0;--brand:#7e579e;--lilac:#c8a2e0;--in:#137a4b;--out:#c0392b;--warn:#b7791f}
+@media (prefers-color-scheme:dark){:root{--bg:#15111a;--card:#201a27;--text:#efe9f4;--muted:#a89bb3;--line:#362d40;--brand:#8c64ad;--lilac:#c8a2e0;--in:#4cc38a;--out:#ff7b6b;--warn:#e5a84b;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+a{color:var(--brand)}
+@media (prefers-color-scheme:dark){a{color:var(--lilac)}nav button.aktif{color:var(--lilac)!important}}
