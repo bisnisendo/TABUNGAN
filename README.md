@@ -1,4 +1,5 @@
-# Dompet Keluarga
+[README.md](https://github.com/user-attachments/files/35540291/README.md)
+# Satu Tujuan
 
 Rekap pemasukan dan pengeluaran bulanan rumah tangga. HTML + JavaScript (tanpa proses build), data di Supabase, di-hosting di Vercel.
 
@@ -13,27 +14,51 @@ Rekap pemasukan dan pengeluaran bulanan rumah tangga. HTML + JavaScript (tanpa p
 | `css/dasar.css` | Warna dan gaya dasar |
 | `css/halaman.css` | Header, rekap, grafik |
 | `css/komponen.css` | Tombol, formulir, navigasi |
+| `css/cetak.css` | Tampilan hasil cetak |
 | `img/` | Ikon aplikasi |
 | `js/config.js` | **Satu-satunya file yang wajib Anda isi** |
 | `js/app.js` | Titik awal |
-| `js/auth.js` | Login, daftar, keluarga |
+| `js/auth.js` | Login |
 | `js/data.js` | Ambil data dan hitung rekap |
 | `js/tampilan.js` | Header dan navigasi |
-| `js/formulir.js` | Form transaksi dan kategori |
-| `js/halaman/` | `rekap.js`, `riwayat.js`, `atur.js` |
+| `js/formulir.js` | Form transaksi, tabungan, kategori |
+| `js/halaman/` | `rekap.js`, `riwayat.js`, `tabungan.js`, `cetak.js`, `atur.js` |
 | `js/ui.js`, `js/util.js`, `js/state.js` | Fungsi bantu dan data bersama |
 | `js/diagnosa.js` | Logika diagnosa |
-| `sql/` | `setup.sql` (wajib), `ping.sql` (opsional) |
+| `sql/` | `setup.sql`, `update-v3.sql` (wajib), `ping.sql` (opsional) |
 | `gas/` | Google Apps Script pemantau (opsional) |
 
 ## 1. Supabase
-1. Buat proyek baru.
-2. **SQL Editor** > jalankan isi `sql/setup.sql` sekali. Kalau sudah pernah dijalankan, lewati.
-3. **Project Settings > API**: salin Project URL dan kunci *anon public* / *publishable* ke `js/config.js`.
-4. **Authentication**: matikan *Confirm email* bila tidak ingin konfirmasi email.
+1. **SQL Editor**: jalankan `sql/setup.sql` (sekali, pemasangan baru saja), lalu `sql/update-v3.sql`.
+2. **Project Settings > API**: salin Project URL (`https://ID.supabase.co`) dan kunci *publishable* ke `js/config.js`.
+3. **Authentication > Sign In / Providers**: matikan **Allow new users to sign up**.
 
-Kunci *anon* memang boleh terlihat di aplikasi; data dilindungi aturan akses (RLS).
-Kunci *service_role* / *secret* **tidak boleh** masuk ke repo.
+Kunci *publishable* memang boleh terlihat; data dilindungi aturan akses (RLS).
+Kunci *secret* / *service_role* **tidak boleh** masuk ke repo.
+
+## Mengelola akses (admin)
+Tambah orang:
+1. **Authentication > Users > Add user > Create new user**: isi email dan kata sandi, centang *Auto Confirm User*.
+2. SQL Editor:
+
+        select public.kk_daftarkan('email@contoh.com', 'Nama');
+
+Cabut akses:
+
+    delete from public.kk_anggota where user_id =
+      (select id from auth.users where email = 'email@contoh.com');
+
+Lihat siapa saja yang punya akses:
+
+    select u.email, a.nama, k.nama as keluarga, k.id
+    from public.kk_anggota a
+    join auth.users u on u.id = a.user_id
+    join public.kk_keluarga k on k.id = a.keluarga_id;
+
+Jika ada keluarga percobaan yang tidak dipakai, hapus (**seluruh datanya ikut terhapus**):
+
+    delete from public.kk_transaksi where keluarga_id = 'ID-KELUARGA';
+    delete from public.kk_keluarga where id = 'ID-KELUARGA';
 
 ## 2. GitHub
 1. Buat repository baru (boleh Private).
@@ -60,6 +85,7 @@ Android (Chrome): menu > **Instal aplikasi**. iPhone (Safari): Bagikan > **Tamba
 ## 5. Cara update
 Ubah file di GitHub lalu **Commit**; Vercel otomatis memasang versi baru. Tutup dan buka ulang aplikasi di HP.
 Perubahan database: jalankan SQL tambahannya di Supabase (jangan ulangi `setup.sql`).
+Saat menimpa file, jangan timpa `js/config.js` yang sudah Anda isi.
 
 ## 6. Google Apps Script (opsional)
 `gas/Code.gs` mengecek database setiap hari dan mengirim email bila gagal. Petunjuk ada di dalam file.
