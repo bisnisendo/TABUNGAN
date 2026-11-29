@@ -42,7 +42,7 @@ function tampil() {
     <b>${namaBulan(S.bulan)}</b><button id="next" aria-label="Bulan berikutnya">›</button></div>
     ${ringkasan(list)}</header>
     ${halaman[S.tab](list)}
-    <nav>${tombolTab('rekap','Rekap')}${tombolTab('riwayat','Riwayat')}${tombolTab('tabungan','Tabungan')}<button class="tambah" id="tambah" aria-label="Tambah catatan">+</button>${tombolTab('cetak','Cetak', ikonPrinter)}${tombolTab('atur','Atur')}</nav>`;
+    <nav>${tombolTab('rekap','Rekap')}${tombolTab('riwayat','Riwayat')}${tombolTab('tabungan','Tabungan')}${tombolTab('cetak','Cetak', ikonPrinter)}${tombolTab('atur','Atur')}<button class="tambah" id="tambah" aria-label="Tambah catatan">+</button></nav>`;
   $('#prev').onclick = e => pindah(e.currentTarget, -1);
   $('#next').onclick = e => pindah(e.currentTarget, 1);
   $('#tambah').onclick = () => S.tab === 'tabungan' ? formTabungan(segarkan) : formTransaksi(segarkan);
