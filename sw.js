@@ -1,5 +1,5 @@
 // Selalu ambil versi terbaru; cache hanya dipakai saat offline. Data Supabase tidak disimpan.
-const CACHE = 'satu-tujuan-v4';
+const CACHE = 'satu-tujuan-v5';
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
