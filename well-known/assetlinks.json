@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.satutujuan.keluarga",
-        "sha256_cert_fingerprints": ["03:C1:DB:B4:E6:62:04:31:3A:EE:7F:69:0D:48:6C:42:6A:84:4C:6B:6A:35:AC:1E:30:49:BC:91:FA:89:E0:C2"]
-      }
-    }]
